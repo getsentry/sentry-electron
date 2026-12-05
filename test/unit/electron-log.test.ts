@@ -35,6 +35,13 @@ describe('createSentryElectronLogTransport', () => {
     });
   });
 
+  it('preserves the error message and stack when logging an Error', () => {
+    const error = new Error('sync failed');
+    createSentryElectronLogTransport()({ level: 'error', data: [error] });
+
+    expect(captureLogEvent).toHaveBeenCalledWith(expect.objectContaining({ message: error.stack }));
+  });
+
   it('exposes the threshold used by electron-log to filter messages', () => {
     expect(createSentryElectronLogTransport().level).toBe('silly');
     expect(createSentryElectronLogTransport('warn').level).toBe('warn');
