@@ -53,6 +53,9 @@ log.transports.sentry = createSentryElectronLogTransport();
 log.info('Loaded %d projects', 3);
 ```
 
+The transport captures all levels by default. To capture only warnings and errors, pass `'warn'` to the factory.
+Electron-log's `verbose` and `silly` levels map to Sentry's `debug` and `trace` levels, respectively.
+
 In all Electron renderer processes:
 
 ```javascript
