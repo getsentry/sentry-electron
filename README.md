@@ -43,6 +43,16 @@ init({
 });
 ```
 
+To forward logs from `electron-log` v5, register a transport after initializing Sentry in the main process:
+
+```javascript
+import log from 'electron-log/main';
+import { createSentryElectronLogTransport } from '@sentry/electron/main';
+
+log.transports.sentry = createSentryElectronLogTransport();
+log.info('Loaded %d projects', 3);
+```
+
 In all Electron renderer processes:
 
 ```javascript
