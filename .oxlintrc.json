@@ -44,8 +44,7 @@
     "no-unused-expressions": ["error", { "allowShortCircuit": true }],
     "guard-for-in": "error",
     "array-callback-return": ["error", { "allowImplicit": true }],
-    "quotes": ["error", "single", { "avoidEscape": true }],
-    "no-return-await": "error",
+    "typescript/return-await": ["error", "in-try-catch"],
     "max-lines": ["error", { "max": 300, "skipComments": true, "skipBlankLines": true }],
 
     // === Custom SDK rules (via JS plugin) ===

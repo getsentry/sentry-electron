@@ -17,7 +17,7 @@ const electronSdk = { name: 'sentry.javascript.electron', version: expect.any(St
 
 describe('normalizeSpanStreamingEnvelope', () => {
   test('normalizes a v1 standalone span envelope', () => {
-    const envelope = createEnvelope({ sent_at: '2026-01-01T00:00:00.000Z' }, [
+    const envelope = createEnvelope<Envelope>({ sent_at: '2026-01-01T00:00:00.000Z' }, [
       [
         { type: 'span' },
         {
@@ -35,7 +35,7 @@ describe('normalizeSpanStreamingEnvelope', () => {
           },
         },
       ],
-    ]) as Envelope;
+    ]);
 
     const [normalized, segmentOrigin] = normalizeSpanStreamingEnvelope(options, envelope, basePath);
 
@@ -53,7 +53,7 @@ describe('normalizeSpanStreamingEnvelope', () => {
   });
 
   test('normalizes a v2 span container envelope', () => {
-    const envelope = createEnvelope({ sent_at: '2026-01-01T00:00:00.000Z' }, [
+    const envelope = createEnvelope<Envelope>({ sent_at: '2026-01-01T00:00:00.000Z' }, [
       [
         { type: 'span', item_count: 1, content_type: 'application/vnd.sentry.items.span.v2+json' },
         {
@@ -74,7 +74,7 @@ describe('normalizeSpanStreamingEnvelope', () => {
           ],
         },
       ],
-    ]) as Envelope;
+    ]);
 
     const [normalized, segmentOrigin] = normalizeSpanStreamingEnvelope(options, envelope, basePath);
 
