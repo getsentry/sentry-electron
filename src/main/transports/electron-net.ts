@@ -17,9 +17,6 @@ export interface ElectronNetTransportOptions extends BaseTransportOptions {
   headers?: Record<string, string>;
 }
 
-// Estimated maximum size for reasonable standalone event
-const GZIP_THRESHOLD = 1024 * 32;
-
 /**
  * Gets a stream from a Buffer or string
  * We don't have Readable.from in earlier versions of node
@@ -68,14 +65,9 @@ export function createElectronNetRequestExecutor(
     return app.whenReady().then(
       () =>
         new Promise((resolve, reject) => {
-          let bodyStream = streamFromBody(request.body);
+          const bodyStream = streamFromBody(request.body).pipe(createGzip());
 
-          const headers = { ...baseHeaders };
-
-          if (request.body.length > GZIP_THRESHOLD) {
-            headers['content-encoding'] = 'gzip';
-            bodyStream = bodyStream.pipe(createGzip());
-          }
+          const headers = { ...baseHeaders, 'content-encoding': 'gzip' };
 
           const req = net.request(getRequestOptions(url));
 
