@@ -5,7 +5,7 @@ import { promisify } from 'node:util';
 import { SDK_VERSION as JS_SDK_VERSION } from '@sentry/core';
 import { dirname, join, sep } from 'path';
 import { SDK_VERSION } from '../../src/main/version';
-import { ERROR_ID, HANG_ID, RATE_LIMIT_ID } from './server';
+import { ERROR_ID, HANG_ID, RATE_LIMIT_ID, ZSTD_UNSUPPORTED_ID } from './server';
 import type { TestLogger } from './utils';
 import { walkSync } from './utils';
 
@@ -93,7 +93,8 @@ export async function prepareTestFiles(
       .replace('__INCORRECT_DSN__', `http://${SENTRY_KEY}@localhost:9999/277345`)
       .replace('__RATE_LIMIT_DSN__', `http://${SENTRY_KEY}@localhost:${port}/${RATE_LIMIT_ID}`)
       .replace('__ERROR_DSN__', `http://${SENTRY_KEY}@localhost:${port}/${ERROR_ID}`)
-      .replace('__HANG_DSN__', `http://${SENTRY_KEY}@localhost:${port}/${HANG_ID}`);
+      .replace('__HANG_DSN__', `http://${SENTRY_KEY}@localhost:${port}/${HANG_ID}`)
+      .replace('__ZSTD_UNSUPPORTED_DSN__', `http://${SENTRY_KEY}@localhost:${port}/${ZSTD_UNSUPPORTED_ID}`);
 
     if (filename.endsWith('package.json')) {
       content = content
