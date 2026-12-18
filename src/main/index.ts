@@ -214,6 +214,7 @@ export {
 
 export type { NodeOptions } from '@sentry/node';
 
+export { createSentryElectronLogTransport } from './electron-log.js';
 export { additionalContextIntegration } from './integrations/additional-context.js';
 export { browserWindowSessionIntegration } from './integrations/browser-window-session.js';
 export { childProcessIntegration } from './integrations/child-process.js';
