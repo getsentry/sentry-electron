@@ -144,6 +144,7 @@ export {
   OpenFeatureIntegrationHook,
   openFeatureIntegration,
   openTelemetryIntegration,
+  orpcIntegration,
   parameterize,
   piAiIntegration,
   piDurableIntegration,
