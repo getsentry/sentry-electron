@@ -1,5 +1,24 @@
 # Changelog
 
+## 8.6.0
+
+### New Features ✨
+
+- Update JavaScript SDKs to v11.28.0 by @timfish in [#1513](https://github.com/getsentry/sentry-electron/pull/1513)
+- Update JavaScript SDKs to v11.23.0 by @timfish with @sentry-junior in [#1506](https://github.com/getsentry/sentry-electron/pull/1506)
+- Update JavaScript SDKs to v11.21.0 by @sentry-junior in [#1504](https://github.com/getsentry/sentry-electron/pull/1504)
+
+### Bug Fixes 🐛
+
+- (deps) Bump vite to 8.4.3 for GHSA-p4f5-76q4-ffq7 by @oioki and @claude in [#1510](https://github.com/getsentry/sentry-electron/pull/1510)
+
+### Internal Changes 🔧
+
+- (deps) Bump cross-spawn from 7.0.6 to 7.1.2 by @dependabot in [#1507](https://github.com/getsentry/sentry-electron/pull/1507)
+- New Electron versions by @timfish with @github-actions in [#1509](https://github.com/getsentry/sentry-electron/pull/1509)
+- New Electron versions by @timfish with @github-actions in [#1505](https://github.com/getsentry/sentry-electron/pull/1505)
+- New Electron versions by @timfish with @github-actions in [#1501](https://github.com/getsentry/sentry-electron/pull/1501)
+
 ## 8.5.0
 
 ### New Features ✨
