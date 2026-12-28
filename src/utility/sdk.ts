@@ -47,6 +47,10 @@ export function init(userOptions: NodeOptions = {}): void {
     stackParser: stackParserFromStackParserOptions(userOptions.stackParser || defaultStackParser),
     // Events are sent via the main process but the Node SDK wont start without dsn
     dsn: 'https://12345@dummy.dsn/12345',
+    // Desktop apps must never send the machine's host name as the server name, also when the user turns
+    // `dataCollection.hostName` on.
+    dataCollection: { ...userOptions.dataCollection, hostName: false },
+    // TODO: Remove once the JavaScript SDKs are updated to a version with `dataCollection.hostName`.
     includeServerName: false,
   };
 
