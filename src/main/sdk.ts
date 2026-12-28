@@ -181,6 +181,10 @@ export function init(userOptions: ElectronMainOptions): void {
     getSessions: () => [session.defaultSession],
     ...userOptions,
     stackParser: stackParserFromStackParserOptions(userOptions.stackParser || defaultStackParser),
+    // Desktop apps must never send the machine's host name as the server name, also when the user turns
+    // `dataCollection.hostName` on.
+    dataCollection: { ...userOptions.dataCollection, hostName: false },
+    // TODO: Remove once the JavaScript SDKs are updated to a version with `dataCollection.hostName`.
     includeServerName: false,
   };
 
