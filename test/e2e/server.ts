@@ -5,6 +5,7 @@ import Koa from 'koa';
 import bodyParser from 'koa-bodyparser';
 import Router from 'koa-tree-router';
 import type { Readable } from 'stream';
+import * as zlib from 'zlib';
 import { createGunzip, gunzipSync } from 'zlib';
 import { delay } from '../helpers';
 import type { TestLogger } from './utils';
@@ -13,6 +14,11 @@ export const SERVER_PORT = 8123;
 export const RATE_LIMIT_ID = 666;
 export const ERROR_ID = 999;
 export const HANG_ID = 777;
+// Answers zstd bodies with 415, like self-hosted Relay before 24.10.0
+export const ZSTD_UNSUPPORTED_ID = 415;
+
+// Not in the `@types/node` version we build against yet
+const { zstdDecompressSync } = zlib as { zstdDecompressSync?: (buf: Buffer) => Buffer };
 
 interface MultipartResult {
   fields: { [key: string]: any };
@@ -104,8 +110,11 @@ function stream2buffer(stream: Readable): Promise<Buffer> {
 async function getRequestBody(ctx: Koa.ParameterizedContext): Promise<Buffer> {
   let buf = await stream2buffer(ctx.req);
 
-  if (ctx.request.headers['content-encoding'] === 'gzip') {
+  const encoding = ctx.request.headers['content-encoding'];
+  if (encoding === 'gzip') {
     buf = gunzipSync(buf);
+  } else if (encoding === 'zstd' && zstdDecompressSync) {
+    buf = zstdDecompressSync(buf);
   }
 
   return buf;
@@ -149,6 +158,13 @@ export function createSentryTestServer(
     if (ctx.params.id === ERROR_ID.toString()) {
       ctx.status = 500;
       ctx.body = 'Server Error';
+      return;
+    }
+
+    if (ctx.params.id === ZSTD_UNSUPPORTED_ID.toString() && ctx.headers['content-encoding'] === 'zstd') {
+      ctx.status = 415;
+      ctx.set('accept-encoding', 'gzip, deflate, br');
+      ctx.body = 'Unsupported Media Type';
       return;
     }
 
