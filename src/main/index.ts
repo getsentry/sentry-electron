@@ -143,6 +143,7 @@ export {
   openAIIntegration,
   OpenFeatureIntegrationHook,
   openFeatureIntegration,
+  openRouterIntegration,
   openTelemetryIntegration,
   orpcIntegration,
   parameterize,
