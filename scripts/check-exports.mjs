@@ -58,6 +58,7 @@ const ignoredNode = [
   // Electron has it's own session handling
   'processSessionIntegration',
   '_INTERNAL_normalizeCollectionInterval',
+  '_INTERNAL_wrapMiddlewareWithNamedSpan',
 ];
 
 const ignoredUtility = [...ignoredNode];
